@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://advocate.niveshsahayak.in/sitemap.xml
