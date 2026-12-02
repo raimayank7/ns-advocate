@@ -22,7 +22,7 @@
   function fld(lab, path, v, wide, attrs) { return '<div class="f' + (wide ? ' wide' : '') + '"><label>' + esc(lab) + '</label>' + inp(path, v, attrs) + '</div>'; }
   function shell() {
     root.innerHTML = '<div class="cm-bar"><button type="button" class="btn sm primary" data-ad="newcase">' + esc(T('ad.newcase')) + '</button><button type="button" class="btn sm" data-ad="ics">' + esc(T('ad.ics')) + '</button>' +
-      '<button type="button" class="btn sm" data-ad="bk">' + esc(T('ad.backup')) + '</button><label class="btn sm cm-file">' + esc(T('ad.restore')) + '<input type="file" accept=".json,application/json" id="ad-open" hidden></label></div>' +
+      '<button type="button" class="btn sm" data-ad="bk">' + esc(T('ad.backup')) + '</button><label class="btn sm cm-file">' + esc(T('ad.restore')) + '<input type="file" accept=".nsbiz,.json,application/json" id="ad-open" hidden></label></div>' +
       '<div class="cm-tabs" role="tablist">' + TABS.map(function (k, i) { return '<button type="button" role="tab" class="btn sm' + (k === tab ? ' primary' : '') + '" aria-selected="' + (k === tab) + '" data-tab="' + k + '">' + (i + 1) + '. ' + esc(T('ad.t.' + k)) + '</button>'; }).join('') + '</div><div id="ad-body"></div>';
     body();
   }
@@ -143,7 +143,7 @@
     else if (a === 'delper') { D.dec.periods.splice(+b.getAttribute('data-i'), 1); if (!D.dec.periods.length) D.dec.periods.push({ from: '', to: '', rate: '' }); save(); body(); }
     else if (a === 'conv') { var cv = A.conventional(D.mact.on || today()); D.mact.conv.estate = String(cv.estate); D.mact.conv.consortium = String(cv.consortium); D.mact.conv.funeral = String(cv.funeral); save(); body(); NS.toast(T('ad.m.convdone', { n: cv.blocks })); }
     else if (a === 'ics') dl(new Blob([A.ics(D.cases, (D.me.name || 'My') + ' hearings')], { type: 'text/calendar' }), 'hearings.ics');
-    else if (a === 'bk') dl(new Blob([JSON.stringify({ kind: 'ns-advocate', v: 1, at: new Date().toISOString(), data: D }, null, 1)], { type: 'application/json' }), 'advocate-diary-' + today() + '.json');
+    else if (a === 'bk') dl(new Blob([JSON.stringify({ kind: 'ns-advocate', v: 1, at: new Date().toISOString(), data: D }, null, 1)], { type: 'application/json' }), 'advocate-diary-' + today() + '.nsbiz');
   });
   function dl(blob, name) { var u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 1500); }
   function start(m) { if (m && Array.isArray(m.cases)) { D.cases = m.cases; D.me = m.me || {}; if (m.dec) D.dec = m.dec; if (m.mact) D.mact = m.mact; } shell(); }
