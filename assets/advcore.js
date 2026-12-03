@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   function n(v) { var x = parseFloat(String(v == null ? '' : v).replace(/[,₹\s]/g, '')); return isFinite(x) ? x : 0; }
-  function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function r2(x) { return Math.round((+x + Number.EPSILON) * 100) / 100; }
   function t(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; }
   function iso(ms) { return new Date(ms).toISOString().slice(0, 10); }
   function daysBetween(a, b) { return Math.round((t(b) - t(a)) / 864e5); }
